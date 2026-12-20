@@ -1,0 +1,16 @@
+# PostgreSQL lokal untuk development. Jalankan: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fitcheck
+      POSTGRES_PASSWORD: fitcheck
+      POSTGRES_DB: fitcheck
+    ports:
+      - "5432:5432"
+    volumes:
+      - fitcheck_pgdata:/var/lib/postgresql/data
+
+volumes:
+  fitcheck_pgdata:

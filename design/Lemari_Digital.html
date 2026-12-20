@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lemari Digital — FitCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55b78c9213c47d1c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A1A2F',
+        'on-background': '#F5F7FA',
+        'surface': '#12263F',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#9FB0C3',
+        'surface-container-low': '#0E2038',
+        'surface-container-high': '#18304F',
+        'outline': '#1E3A5F',
+        'outline-variant': '#284B78',
+        'primary': '#F4B942',
+        'on-primary': '#271900',
+        'primary-container': '#2E2004',
+        'on-primary-container': '#F4B942',
+        'secondary': '#6EC1E4',
+        'on-secondary': '#001F2A',
+        'secondary-container': '#092D3D',
+        'on-secondary-container': '#6EC1E4',
+        'success': '#43D9AD',
+        'on-success': '#002117',
+        'success-container': '#072E23',
+        'on-success-container': '#43D9AD',
+        'warning': '#FF7A59',
+        'on-warning': '#3C0700',
+        'warning-container': '#3B150C',
+        'on-warning-container': '#FF7A59',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'DEFAULT': '14px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex bg-background text-on-background">
+
+    <!-- Fixed Left Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 min-h-screen bg-surface-container-low border-r border-outline z-30 px-5 py-6 justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Logo & Wordmark -->
+        <a href="../splash-onboarding/SplashOnboarding.html" class="flex items-center gap-gutter-sm px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded-md">
+          <div class="w-10 h-10 rounded-lg bg-primary-container border border-primary/30 flex items-center justify-center text-primary shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 6a2 2 0 1 0-2-2c0 1.02.9 1.6 2 2v2"></path>
+              <path d="M12 8L3.5 14.5A1.5 1.5 0 0 0 4.4 17h15.2a1.5 1.5 0 0 0 .9-2.5L12 8z"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">FitCheck</span>
+        </a>
+
+        <!-- Navigation Items -->
+        <nav aria-label="Navigasi utama" class="flex flex-col gap-gutter-xs">
+          <a href="LemariDigital.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg bg-primary-container border border-primary/30 text-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">Lemari</span>
+          </a>
+          <a href="../log-ootd/LogOOTD.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">style</span>
+            <span data-design-text-token="label-lg">OOTD</span>
+          </a>
+          <a href="../statistik-wardrobe/StatistikWardrobe.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface transition-colors duration-state-change ease-state-change font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Statistik</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Subtle Secondary Link -->
+      <div class="pt-4 border-t border-outline">
+        <a href="../splash-onboarding/SplashOnboarding.html" class="flex items-center justify-between px-3 py-2 rounded-md text-secondary hover:bg-surface transition-colors duration-state-change ease-state-change font-body text-body-sm">
+          <span data-design-text-token="body-sm">Cara hitung CPW</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="flex-1 flex flex-col min-h-screen lg:pl-64">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-background/95 border-b border-outline px-6 lg:px-8 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- Mobile Brand Mark -->
+          <div class="flex items-center gap-gutter-sm lg:hidden">
+            <div class="w-9 h-9 rounded-lg bg-primary-container border border-primary/30 flex items-center justify-center text-primary">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6a2 2 0 1 0-2-2c0 1.02.9 1.6 2 2v2"></path>
+                <path d="M12 8L3.5 14.5A1.5 1.5 0 0 0 4.4 17h15.2a1.5 1.5 0 0 0 .9-2.5L12 8z"></path>
+              </svg>
+            </div>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">FitCheck</span>
+          </div>
+
+          <!-- Search Field -->
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-md min-w-[220px]" onsubmit="return false;">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="wardrobe-search" type="search" aria-label="Cari item lemari" placeholder="Cari pakaian, merek, atau kategori..." class="w-full pl-11 pr-4 py-2.5 rounded-lg bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            <button type="submit" aria-label="Cari" class="sr-only">Cari</button>
+          </form>
+
+          <!-- Primary CTA -->
+          <!-- COMPONENT: button-primary -->
+          <a href="../tambah-item/TambahItem.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary shrink-0">
+            <span data-design-text-token="label-lg">+ Tambah Item</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 px-6 lg:px-8 py-8 flex flex-col gap-gutter-xl">
+
+        <!-- Page Title & Subtitle -->
+        <section class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Lemari Digital</h1>
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">Pantau seluruh koleksi pakaian, status pemakaian, dan efisiensi biaya per pakai (CPW) Anda.</p>
+        </section>
+
+        <!-- Row of Three Stat Chips -->
+        <section aria-label="Ringkasan lemari" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Stat 1: Total Item -->
+          <!-- COMPONENT: card-stat -->
+          <article data-component-id="card-stat" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg px-5 py-4 flex items-baseline justify-between gap-gutter-md h-full">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Item</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">24</span>
+          </article>
+
+          <!-- Stat 2: Total Nilai -->
+          <!-- COMPONENT: card-stat -->
+          <article data-component-id="card-stat" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg px-5 py-4 flex items-baseline justify-between gap-gutter-md h-full">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Nilai</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp3.450.000</span>
+          </article>
+
+          <!-- Stat 3: Rata-rata CPW -->
+          <!-- COMPONENT: card-stat -->
+          <article data-component-id="card-stat" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg px-5 py-4 flex items-baseline justify-between gap-gutter-md h-full">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rata-rata CPW</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">Rp12.500</span>
+          </article>
+        </section>
+
+        <!-- Category Filter Chips & Grid Section -->
+        <section aria-label="Koleksi pakaian" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div role="group" aria-label="Filter kategori" class="flex flex-wrap items-center gap-gutter-sm" id="category-filters">
+              <!-- COMPONENT: chip-filter-active -->
+              <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" data-category="Semua" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-md">Semua</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-category="Top" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-md">Top</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-category="Bottom" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-md">Bottom</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-category="Footwear" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-md">Footwear</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-category="Outer" class="filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-md">Outer</span>
+              </button>
+            </div>
+
+            <span id="visible-count" class="font-body text-body-sm text-secondary tabular-nums" data-design-text-token="body-sm">Menampilkan 8 dari 24 item</span>
+          </div>
+
+          <!-- Responsive Wardrobe Item Grid -->
+          <div id="wardrobe-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+
+            <!-- Card 1: Kaos Thrift Uniqlo -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Top" data-item-search="kaos thrift uniqlo top bersih" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1s_8BZpbwJtcmQGksptVvzDIFR4Z2_GRGtCXPX3XJ5865Y50Du4LqIIoBal4to_yPfE5cMbQfHc1qk-nH1NVxeNCpoOVwnksCsfDPmierOB3fZ2auxKOdGnpXM0Ny-qfNixKXxrPUf3iCf4WhajtnYHw8H-I2ZDe7N5IDONQpA10Qb16m7EuozvP6_G0kkFoJSBRNzj977EtgEFZe-a-1zh_Qw6urccuiC6_WFrSINFvlat-lBCwOm60" alt="Kaos Thrift Uniqlo dipakai" class="w-full h-full object-cover object-top" data-stitch-original-src="0df43d82da3dc166===../../images/kaos_uniqlo_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Uniqlo · <span class="text-secondary">Top</span></span>
+                  <!-- COMPONENT: badge-status-bersih -->
+                  <span data-component-id="badge-status-bersih" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">BERSIH</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Kaos Thrift Uniqlo</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp50.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">25x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp2.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 2: Sepatu Converse Chuck -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Footwear" data-item-search="sepatu converse chuck footwear dipakai" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7hdTxWN4BdnPrRcC-LSSnP_f3t_oinFSHzD2RSxj7qIOirZ_t8DjzF1LyYUC1zkJ1y8aVOq7KaLbYpANCRzu0Db9iC48E1oeO-LCGrpRbh3N9oleSMmty57u4FwewupsYcV1T1mqHq0O3tpea0ficwMceGB7oPdbLzew1rj5afSf5IvhcIa2q-sCAPJ_rbZ5WWlJnK0IMKLxsiAFDFUtPrIjnYjik6tmVf4pBPXc9NannwN0rOAIKY949MxYUlg" alt="Sepatu Converse Chuck dipakai" class="w-full h-full object-cover" data-stitch-original-src="f9febeee9e27e734===../../images/sepatu_converse_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Converse · <span class="text-secondary">Footwear</span></span>
+                  <!-- COMPONENT: badge-status-dipakai -->
+                  <span data-component-id="badge-status-dipakai" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">DIPAKAI</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Sepatu Converse Chuck</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp400.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">40x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp10.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 3: Celana Cargo -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Bottom" data-item-search="celana cargo erigo bottom bersih" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXfZEdlLqdKK5HkJRdbjplYmc2OonDNok1-1K-JFIchnKN01Gnwiu_RJ1X1pTKETBJDcTQ217wCQH0zsJpIESixwskpE2270t4psmC_4ySbDkI_tYVw5MFYySj4ue2nuGI6IkJ3FShWUrFV55NSmFoDL87kx8CIszcHPNvuHQPOntFd7bRP6TqZAq7lELxxxfskwD-sekLsbtxuaZ30B4X6126u69Mzut5jP3kuzWPsS_nSljNHVSuDNn8YA" alt="Celana Cargo dipakai" class="w-full h-full object-cover" data-stitch-original-src="35ab3b4c2dda2236===../../images/celana_cargo_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Erigo · <span class="text-secondary">Bottom</span></span>
+                  <!-- COMPONENT: badge-status-bersih -->
+                  <span data-component-id="badge-status-bersih" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">BERSIH</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Celana Cargo</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp120.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">12x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp10.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 4: Jaket Denim Oversize -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Outer" data-item-search="jaket denim oversize levis outer belum dipakai" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHCKnDFEx20IYSj1nxFNbuWFYcTgVRPKF3-McwNS3XjD1L4TpJwgwBdrlryPefICx6buEt_k3pb_a7mr3SC4h9xn5fKvB5Cdg_-YGywcHWB675vIXecyRw6_hsHtoE-ttISOp9k_0sUax6usuJBZ0gRfsJPOTrI6xDPXhcbqXyK-s1TAmzn-FdKayz9ldJbVjRu1nQbWE-QffmNTgZ07SMg4Uk394JKD_yUaSx5cahQ3fiAhN-puNyo5a_" alt="Jaket Denim Oversize dipakai" class="w-full h-full object-cover object-top" data-stitch-original-src="0bc9ca5f2b239c82===../../images/jaket_denim_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Levi&#39;s · <span class="text-secondary">Outer</span></span>
+                  <!-- COMPONENT: badge-status-bersih -->
+                  <span data-component-id="badge-status-bersih" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">BERSIH</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Jaket Denim Oversize</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp300.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">0x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-status-unworn -->
+                <span data-component-id="badge-status-unworn" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-body text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">Belum dipakai</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 5: Kemeja Linen Putih -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Top" data-item-search="kemeja linen putih zara top kotor" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpEQUTEsGOBCGyVqnaK43vHjAyRZHIvWFhEoj7pT3Yj1mTkJ5pDAjNgGAF4RAxwLKWgFiRLkMvNKTPv3RdgD6p1P_yXSNim1lnFmZ3q5HG8cqxYA9kcdfKEc37nkEPpzLJlf24LxXXAanWtVTbbkN62-45EX_NjO_KvPUixZT2pfBIEReRgZu5f6q0hmAZpJMWHmBHuY9FlWwFvbtlFZU3xeQ9qVJmJdXfsjiIzQsP3xPPqiQoctF211p2lg" alt="Kemeja Linen Putih dipakai" class="w-full h-full object-cover object-top" data-stitch-original-src="6cbc392ca809feba===../../images/kemeja_linen_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Zara · <span class="text-secondary">Top</span></span>
+                  <!-- COMPONENT: badge-status-kotor -->
+                  <span data-component-id="badge-status-kotor" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">KOTOR</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Kemeja Linen Putih</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp240.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">16x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp15.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 6: Celana Chino Slim -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Bottom" data-item-search="celana chino slim uniqlo bottom bersih" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuvlWu5K-sl33STrXicw09K41XX-9-HB9lX-oAqJqG8lYOBIZvdbDYRtVoLj7awR_WzwA3abn0CL-JqnK_DnjGdrhCkXOTkqfo4i0BsZ2c7TYS5vIotfIkMwvlk_EfflIAnLXxzrACcDLZAORwBjQvJllNLZ8t32iCl29hk8wOtlpj4rMA63uT1unPyxKSTcUOE6CRAVa1NnTKjXl5EJIbv2FSfwDSYyB-oktCQq8ATqnPIUAwwEZLcPUaYQ" alt="Celana Chino Slim dipakai" class="w-full h-full object-cover" data-stitch-original-src="a95247e41fc4508f===../../images/celana_chino_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Uniqlo · <span class="text-secondary">Bottom</span></span>
+                  <!-- COMPONENT: badge-status-bersih -->
+                  <span data-component-id="badge-status-bersih" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">BERSIH</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Celana Chino Slim</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp180.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">18x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp10.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 7: Sneakers New Balance 550 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Footwear" data-item-search="sneakers new balance 550 footwear bersih" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmRPdAOA9F8WEjP49Tqjz18-0IZzPV8x7mFEt_KCQUdrFcJNvDM06coEFWyc23Csvy_8ft8ECZypRHlPtWtC-jeDLliLdxetrrFPkJSWqRD9n-bPxHKNAcmX8CIWuHbNBqteS7zl2lcPjHnQCUBHOApwW0kXxcnXwZuFY0B0U-cLVCuFEL8QUCMhTF_Vzxy_BHS-6i_DFOl4IoNDaH2R69MxAwUc2p2YWtl_-sjqkIIUr1treIWlFphL3k" alt="Sneakers New Balance 550 dipakai" class="w-full h-full object-cover" data-stitch-original-src="970d7df9142c6ca2===../../images/sneakers_nb_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">New Balance · <span class="text-secondary">Footwear</span></span>
+                  <!-- COMPONENT: badge-status-bersih -->
+                  <span data-component-id="badge-status-bersih" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">BERSIH</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Sneakers New Balance 550</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp750.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">30x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp25.000</span>
+                </span>
+              </div>
+            </article>
+
+            <!-- Card 8: Cardigan Rajut Cream -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-item-category="Outer" data-item-search="cardigan rajut cream hm outer kotor" class="wardrobe-card bg-surface border border-outline rounded-lg p-3.5 hover:border-outline-variant transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md h-full">
+              <div class="w-full aspect-[4/5] rounded-md overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0r_RTYPzvSKfiG5WHlmuiT_IOgbBzsdmUg2EiGd0WSoyT91K5kKJhO0GkLzjFdMOzCP3wkZAoy2PlvaLv19JXiHnT4L17SphUapFQrE-FXLJiESbxmbajwpXj-7fHrGqB1kdF0FgPrlDPGX4JclNnfn6snJ1MOhhIT6gVZ2bIu_YQ2mdZG8cTHgEYOmd0vddtZ2dCXV92dOSZmcNWOffnT5HA7zX2b0fzrh8PpkPVZCWmt_6QyNDajnrlo3Cf" alt="Cardigan Rajut Cream dipakai" class="w-full h-full object-cover object-top" data-stitch-original-src="3fa570b6cece2858===../../images/cardigan_rajut_worn.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-xs flex-1 px-0.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">H&amp;M · <span class="text-secondary">Outer</span></span>
+                  <!-- COMPONENT: badge-status-kotor -->
+                  <span data-component-id="badge-status-kotor" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                    <span data-design-text-token="label-sm">KOTOR</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Cardigan Rajut Cream</h2>
+              </div>
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-gutter-sm px-0.5">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Rp160.000</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">8x dipakai</span>
+                </div>
+                <!-- COMPONENT: badge-cpw -->
+                <span data-component-id="badge-cpw" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-primary/30 text-on-primary-container font-body text-label-sm tabular-nums shrink-0">
+                  <span data-design-text-token="label-sm">CPW Rp20.000</span>
+                </span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('wardrobe-search');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+      const cards = Array.from(document.querySelectorAll('.wardrobe-card'));
+      const visibleCount = document.getElementById('visible-count');
+      let activeCategory = 'Semua';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-item-category') || '';
+          const text = card.getAttribute('data-item-search') || '';
+          const matchesCat = activeCategory === 'Semua' || cat === activeCategory;
+          const matchesSearch = !query || text.includes(query);
+          const isVisible = matchesCat && matchesSearch;
+          card.hidden = !isVisible;
+          if (isVisible) shown += 1;
+        });
+
+        if (visibleCount) {
+          visibleCount.textContent = 'Menampilkan ' + shown + ' dari 24 item';
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category') || 'Semua';
+          filterButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            b.className = isSelected
+              ? 'filter-chip inline-flex items-center px-4 py-2 rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary'
+              : 'filter-chip inline-flex items-center px-4 py-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary';
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

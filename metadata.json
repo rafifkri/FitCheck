@@ -1,0 +1,8 @@
+{
+  "name": "FitCheck",
+  "description": "Track your fits, check your value. Digital wardrobe and Cost-Per-Wear tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

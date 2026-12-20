@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Item — FitCheck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55b78c9213c47d1c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A1A2F',
+        'on-background': '#F5F7FA',
+        'surface': '#12263F',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#9FB0C3',
+        'surface-container-low': '#0E2038',
+        'surface-container-high': '#18304F',
+        'outline': '#1E3A5F',
+        'outline-variant': '#284B78',
+        'primary': '#F4B942',
+        'on-primary': '#271900',
+        'primary-container': '#2E2004',
+        'on-primary-container': '#F4B942',
+        'secondary': '#6EC1E4',
+        'on-secondary': '#001F2A',
+        'secondary-container': '#092D3D',
+        'on-secondary-container': '#6EC1E4',
+        'success': '#43D9AD',
+        'on-success': '#002117',
+        'success-container': '#072E23',
+        'on-success-container': '#43D9AD',
+        'warning': '#FF7A59',
+        'on-warning': '#3C0700',
+        'warning-container': '#3B150C',
+        'on-warning-container': '#FF7A59',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'DEFAULT': '14px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen relative">
+
+  <!-- Background FitCheck Dashboard Shell (dimmed & blurred behind modal) -->
+  <div aria-hidden="true" class="min-h-screen flex bg-background text-on-background select-none pointer-events-none">
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 min-h-screen bg-surface-container-low border-r border-outline px-5 py-6 justify-between">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-10 h-10 rounded-lg bg-primary-container border border-primary/30 flex items-center justify-center text-primary shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6a2 2 0 1 0-2-2c0 1.02.9 1.6 2 2v2"></path>
+              <path d="M12 8L3.5 14.5A1.5 1.5 0 0 0 4.4 17h15.2a1.5 1.5 0 0 0 .9-2.5L12 8z"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight">FitCheck</span>
+        </div>
+        <nav class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg bg-primary-container border border-primary/30 text-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">checkroom</span>
+            <span>Lemari</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg text-on-surface-variant font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">style</span>
+            <span>OOTD</span>
+          </div>
+          <div class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-lg text-on-surface-variant font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span>Statistik</span>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-h-screen lg:pl-64 opacity-40">
+      <header class="border-b border-outline px-8 py-4 flex items-center justify-between gap-gutter-md">
+        <div class="w-96 h-10 rounded-lg bg-surface border border-outline"></div>
+        <div class="w-36 h-10 rounded-lg bg-primary"></div>
+      </header>
+      <main class="p-8 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="w-56 h-8 rounded-md bg-surface"></div>
+          <div class="w-96 h-4 rounded-sm bg-surface"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <div class="h-24 rounded-lg bg-surface border border-outline"></div>
+          <div class="h-24 rounded-lg bg-surface border border-outline"></div>
+          <div class="h-24 rounded-lg bg-surface border border-outline"></div>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-lg">
+          <div class="h-72 rounded-lg bg-surface border border-outline"></div>
+          <div class="h-72 rounded-lg bg-surface border border-outline"></div>
+          <div class="h-72 rounded-lg bg-surface border border-outline"></div>
+          <div class="h-72 rounded-lg bg-surface border border-outline"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Deep Navy Modal Backdrop with Slight Blur -->
+  <div class="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm flex items-center justify-center p-6 overflow-y-auto">
+
+    <!-- Centered Modal Card -->
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-4xl bg-surface border border-outline rounded-lg shadow-[0_16px_40px_rgba(4,12,24,0.45)] overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <header class="px-7 py-5 border-b border-outline flex items-center justify-between gap-gutter-md">
+        <!-- COMPONENT: typography-display -->
+        <h1 id="modal-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tambah Item Baru</h1>
+
+        <!-- COMPONENT: button-icon -->
+        <a href="../lemari-digital/LemariDigital.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tutup modal" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary shrink-0">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </header>
+
+      <!-- Two-Column Modal Body -->
+      <form onsubmit="return false;" class="flex flex-col">
+        <div class="p-7 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <!-- Left Column: Photo Upload Dropzone & Thumbnail Preview -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <label for="item-photo-input" class="flex-1 min-h-[260px] rounded-lg border border-dashed border-outline-variant bg-surface-container-low hover:border-primary/60 hover:bg-surface-container-high/30 transition-colors duration-state-change ease-state-change flex flex-col items-center justify-center gap-gutter-sm p-6 text-center cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-secondary">
+              <input id="item-photo-input" type="file" accept="image/*" class="sr-only">
+              <svg class="w-9 h-9 text-primary/85 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6a2 2 0 1 0-2-2c0 1.02.9 1.6 2 2v2"></path>
+                <path d="M12 8L3.5 14.5A1.5 1.5 0 0 0 4.4 17h15.2a1.5 1.5 0 0 0 .9-2.5L12 8z"></path>
+              </svg>
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Pilih foto item</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                JPG atau PNG, maks. 5 MB
+              </span>
+            </label>
+
+            <!-- Small Thumbnail Preview State -->
+            <div class="rounded-lg bg-surface-container-low border border-outline p-3 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1s_8BZpbwJtcmQGksptVvzDIFR4Z2_GRGtCXPX3XJ5865Y50Du4LqIIoBal4to_yPfE5cMbQfHc1qk-nH1NVxeNCpoOVwnksCsfDPmierOB3fZ2auxKOdGnpXM0Ny-qfNixKXxrPUf3iCf4WhajtnYHw8H-I2ZDe7N5IDONQpA10Qb16m7EuozvP6_G0kkFoJSBRNzj977EtgEFZe-a-1zh_Qw6urccuiC6_WFrSINFvlat-lBCwOm60" alt="Pratinjau foto kaos" class="w-12 h-12 rounded-md object-cover object-top border border-outline shrink-0" data-stitch-original-src="0df43d82da3dc166===../../images/kaos_uniqlo_worn.jpg">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-body text-label-md text-on-surface truncate" data-design-text-token="label-md">kaos-uniqlo-abu.jpg</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1.2 MB</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Hapus foto pratinjau" class="w-8 h-8 rounded-md flex items-center justify-center text-on-surface-variant hover:text-warning hover:bg-warning-container/60 transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Item Details Form -->
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+
+            <!-- Nama Item & Brand -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="nama-item" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Nama Item</label>
+                <input id="nama-item" type="text" value="Kaos Polos Heavyweight" placeholder="Contoh: Kaos Thrift Uniqlo" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="brand-item" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Brand</label>
+                <input id="brand-item" type="text" value="Uniqlo" placeholder="Contoh: Uniqlo, Converse" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </div>
+
+            <!-- Harga Beli & Tanggal Beli -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="harga-beli" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Harga Beli (Rp)</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3.5 font-body text-body-md text-on-surface-variant pointer-events-none">Rp</span>
+                  <input id="harga-beli" type="number" min="0" step="1000" value="149000" placeholder="150000" class="w-full pl-10 pr-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tanggal-beli" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Tanggal Beli</label>
+                <input id="tanggal-beli" type="date" value="2026-11-18" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </div>
+
+            <!-- CPW Helper Text under Price -->
+            <p class="font-body text-body-sm text-on-surface-variant -mt-2" data-design-text-token="body-sm">
+              CPW akan dihitung otomatis dari harga dan jumlah pemakaian.
+            </p>
+
+            <!-- Color Swatches & Size Dropdown -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+              <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Warna</span>
+                <div role="radiogroup" aria-label="Pilih warna item" class="flex flex-wrap items-center gap-2.5 py-1.5" id="color-swatches">
+                  <button type="button" role="radio" aria-checked="false" aria-label="Hitam" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #181B20;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Putih" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #F2F4F7;"></button>
+                  <button type="button" role="radio" aria-checked="true" aria-label="Abu-abu" class="swatch-btn w-7 h-7 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-surface hover:scale-110 transition-transform duration-state-change" style="background-color: #8C96A4;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Navy" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #1C355E;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Olive" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #556347;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Cream" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #E2D5BE;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Marun" class="swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change" style="background-color: #6B2737;"></button>
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                <label for="ukuran-item" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Ukuran</label>
+                <select id="ukuran-item" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Segmented Control for Category -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Kategori</span>
+              <div role="radiogroup" aria-label="Kategori item" id="category-segmented" class="grid grid-cols-4 gap-1 p-1 rounded-lg bg-surface-container-low border border-outline">
+                <button type="button" role="radio" aria-checked="true" data-cat="Top" class="seg-btn py-2 px-3 rounded-md bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change text-center">
+                  <span data-design-text-token="label-md">Top</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cat="Bottom" class="seg-btn py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change text-center">
+                  <span data-design-text-token="label-md">Bottom</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cat="Footwear" class="seg-btn py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change text-center">
+                  <span data-design-text-token="label-md">Footwear</span>
+                </button>
+                <button type="button" role="radio" aria-checked="false" data-cat="Outer" class="seg-btn py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change text-center">
+                  <span data-design-text-token="label-md">Outer</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Extra Field ("Tipe Lengan" when Top is selected) & Status Dropdown -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div id="sleeve-field-group" class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <label for="tipe-lengan" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Tipe Lengan</label>
+                  <span class="font-body text-label-sm text-secondary" data-design-text-token="label-sm">Kategori Top</span>
+                </div>
+                <select id="tipe-lengan" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="pendek" selected>Lengan Pendek</option>
+                  <option value="panjang">Lengan Panjang</option>
+                  <option value="tiga-perempat">Lengan 3/4</option>
+                  <option value="tanpa-lengan">Tanpa Lengan</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="status-item" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Status</label>
+                <select id="status-item" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="BERSIH" selected>BERSIH</option>
+                  <option value="KOTOR">KOTOR</option>
+                  <option value="DIPAKAI">DIPAKAI</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <footer class="px-7 py-4 border-t border-outline bg-surface-container-low flex items-center justify-end gap-gutter-md">
+          <a href="../lemari-digital/LemariDigital.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-transparent border border-outline text-on-surface hover:bg-surface-container-high font-body text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="save-item-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-lg bg-primary text-on-primary font-body text-label-lg hover:opacity-90 active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+            <span data-design-text-token="label-lg">Simpan Item</span>
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const segButtons = Array.from(document.querySelectorAll('.seg-btn'));
+      const sleeveGroup = document.getElementById('sleeve-field-group');
+      const swatches = Array.from(document.querySelectorAll('.swatch-btn'));
+      const saveBtn = document.getElementById('save-item-btn');
+
+      segButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedCat = btn.getAttribute('data-cat');
+          segButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active
+              ? 'seg-btn py-2 px-3 rounded-md bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change text-center'
+              : 'seg-btn py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change text-center';
+          });
+          if (sleeveGroup) {
+            sleeveGroup.hidden = selectedCat !== 'Top';
+          }
+        });
+      });
+
+      swatches.forEach((sw) => {
+        sw.addEventListener('click', () => {
+          swatches.forEach((s) => {
+            const active = s === sw;
+            s.setAttribute('aria-checked', active ? 'true' : 'false');
+            s.className = active
+              ? 'swatch-btn w-7 h-7 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-surface hover:scale-110 transition-transform duration-state-change'
+              : 'swatch-btn w-7 h-7 rounded-full border border-outline-variant hover:scale-110 transition-transform duration-state-change';
+          });
+        });
+      });
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.location.href = '../lemari-digital/LemariDigital.html';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
